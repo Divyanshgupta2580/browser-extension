@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* SPDX-FileCopyrightText: 2026 ExtraTunnel (Someet Shende, Shivansh Dwivedi) */
+/* Popup and settings page. Every colour is a token from ui/tokens.css (copied from the website). */
+@font-face{font-family:"Inter";src:url("../fonts/inter-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-600.woff2") format("woff2");font-weight:600;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:14px;line-height:1.45;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+body.popup{width:348px}
+body.page{max-width:560px;margin:0 auto;padding:36px 0 60px}
+main{padding:14px;display:grid;gap:10px}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:var(--line-2)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 6px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-0.03em}
+.mark{width:24px;height:17px;color:var(--ink)}
+.mark rect{fill:var(--accent)}
+.sw{font-size:13px;width:3.6em;height:2em;border-radius:1em;background:var(--surface-2);border:1px solid var(--line-2);position:relative;flex:none;padding:0;transition:background .2s,border-color .2s}
+.sw::after{content:"";position:absolute;top:.2em;left:.2em;width:1.45em;height:1.45em;border-radius:50%;background:var(--ink);transition:transform .2s,background .2s}
+.sw[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.sw[aria-pressed="true"]::after{transform:translateX(1.6em);background:var(--bg)}
+.sw:disabled{cursor:not-allowed;opacity:.75}
+.sw.sm{font-size:11px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.status{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--dim);align-self:center}
+.status b{font-weight:600}
+.status p{grid-column:2;margin:0;color:var(--muted);font-size:13px}
+.status[data-tone="ok"] i{background:var(--ok)}
+.status[data-tone="ok"] b{color:var(--ok)}
+.status[data-tone="warn"]{border-color:var(--raw-line)}
+.status[data-tone="warn"] i{background:var(--accent)}
+.status[data-tone="warn"] b{color:var(--raw)}
+.note{margin:0;font-size:12.5px;color:var(--muted)}
+.note.warn{color:var(--raw)}
+.lock{display:flex;gap:9px;align-items:center;font-size:12.5px;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:8px 11px}
+
+h2{margin:0 0 9px;font-size:12px;font-weight:500;color:var(--dim)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums div{background:var(--surface-2);border-radius:10px;padding:9px 11px}
+.nums strong{display:block;font-size:24px;font-weight:500;letter-spacing:-0.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.nums .raw strong{color:var(--raw)}
+.nums .seal strong{color:var(--seal)}
+.nums span{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;font-size:13px}
+.row small{display:block;color:var(--muted);font-size:12px}
+.receipt{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.receipt b{color:var(--ok);font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;white-space:nowrap}
+.btn.quiet{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn:disabled{opacity:.6;cursor:default}
+
+details>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:13px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-right:4px}
+details[open]>summary::after{transform:rotate(-135deg)}
+form{display:grid;gap:10px;margin-top:12px}
+label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+input[type="text"],input[type="password"],input[type="url"]{width:100%;height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-size:13px}
+input::placeholder{color:var(--dim)}
+input:disabled{color:var(--muted);cursor:not-allowed}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sites{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sites li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;background:var(--surface-2);border-radius:10px;padding:7px 8px 7px 11px}
+.tk{font-weight:500;font-size:12px;border-radius:7px;padding:2px 7px}
+.tk.raw{background:var(--raw-bg);color:var(--raw);box-shadow:inset 0 0 0 1px var(--raw-line)}
+.tk.seal{background:var(--seal-bg);color:var(--seal);box-shadow:inset 0 0 0 1px var(--seal-line)}
+.tk.ok{background:var(--ok-bg);color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:12px;color:var(--muted)}
+footer{display:flex;justify-content:space-between;gap:12px;padding:4px 4px 0;font-size:12.5px;color:var(--muted)}
+footer button{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:.2em}
+footer button:hover{color:var(--ink)}
+body.popup .page-only{display:none}
+body.page .popup-only{display:none}

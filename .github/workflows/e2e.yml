@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 ExtraTunnel (Someet Shende, Shivansh Dwivedi)
+# Browser tests: real Chromium with the extension, local copies of the three chat sites, and a real gateway from
+# extratunnel/desktop. About five minutes. Run by hand, on a schedule, and on pull requests that touch the scripts.
+name: Browser tests
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+  pull_request:
+    paths:
+      - "content/**"
+      - "page/**"
+      - "background.js"
+      - "manifest.json"
+      - "test/e2e/**"
+      - "test/mock/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Playwright (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ET_APP_DIR: ${{ github.workspace }}/desktop/app
+      ET_PYTHON: ${{ github.workspace }}/desktop/app/.venv/bin/python
+      EXTRATUNNEL_SWITCH_SYSTEM: sandbox
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the gateway
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: extratunnel/desktop
+          path: desktop
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Gateway environment
+        working-directory: desktop/app
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -e '.[detector]'
+          # tokenizers 1.0 makes the name detector return nothing without an error; hold it below 1.0 until that is fixed.
+          uv pip install --python .venv/bin/python 'tokenizers<1'
+      - name: Cache the name models
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~/.extratunnel/models
+          key: name-models-${{ hashFiles('desktop/app/extratunnel/engine/detect/names.py') }}
+      - name: Name models
+        working-directory: desktop/app
+        run: .venv/bin/python -m extratunnel.engine.detect.pull
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: xvfb-run -a npm run test:e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

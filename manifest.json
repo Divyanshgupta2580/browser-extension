@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "ExtraTunnel",
+  "short_name": "ExtraTunnel",
+  "homepage_url": "https://extratunnel.ai",
+  "version": "0.9.4",
+  "description": "Use ChatGPT, Claude and Gemini at work. Private details are swapped for placeholders before a message leaves, and put back in the answer.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": {
+    "default_title": "ExtraTunnel",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" }
+  },
+  "options_ui": { "page": "popup/popup.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "alarms", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "storage": { "managed_schema": "managed_schema.json" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*", "https://claude.ai/*", "https://gemini.google.com/*"],
+      "js": [
+        "lib/shared.js",
+        "content/tokens.gen.js",
+        "content/handles.js",
+        "content/editor.js",
+        "content/adapters/chatgpt.js",
+        "content/adapters/claude.js",
+        "content/adapters/gemini.js",
+        "content/adapters/generic.js",
+        "content/adapters/index.js",
+        "content/ui.js",
+        "content/restore.js",
+        "content/main.js"
+      ],
+      "css": ["content/page.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*", "https://claude.ai/*", "https://gemini.google.com/*"],
+      "js": ["page/hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}

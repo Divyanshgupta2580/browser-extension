@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- SPDX-FileCopyrightText: 2026 ExtraTunnel (Someet Shende, Shivansh Dwivedi) -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExtraTunnel</title>
+<link rel="stylesheet" href="../ui/tokens.css">
+<link rel="stylesheet" href="../ui/panel.css">
+</head>
+<body class="popup">
+<main>
+  <header>
+    <span class="brand"><svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><path d="M8 1.5H2v17h6M20 1.5h6v17h-6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="11" y="7" width="6" height="6"/></svg><span>ExtraTunnel</span></span>
+    <button class="sw" id="switch" type="button" aria-pressed="false" aria-label="ExtraTunnel on or off"></button>
+  </header>
+
+  <section class="card status" id="status" data-tone="idle" aria-live="polite">
+    <i></i><b id="status-title">Checking…</b>
+    <p id="status-text"></p>
+  </section>
+
+  <div class="lock" id="lock" hidden>Your IT team keeps ExtraTunnel switched on.</div>
+
+  <section class="card" id="allow" hidden>
+    <p class="note">Your browser needs your OK before ExtraTunnel can reach the gateway at this address.</p>
+    <div class="acts" style="margin-top:10px"><button class="btn accent" id="allow-btn" type="button">Allow</button></div>
+  </section>
+
+  <section class="card popup-only" id="tab">
+    <h2 id="tab-title">This tab</h2>
+    <div id="tab-on" hidden>
+      <div class="nums">
+        <div class="raw"><strong id="n-details">0</strong><span id="n-details-label">details kept on this device</span></div>
+        <div><strong id="n-messages">0</strong><span>messages protected</span></div>
+      </div>
+      <p class="receipt" id="receipt" hidden></p>
+      <p class="note warn" id="stopped" hidden style="margin-top:10px"></p>
+      <div class="row">
+        <span>Show what the AI sees<small>Placeholders instead of real values, on this tab</small></span>
+        <button class="sw sm" id="view" type="button" aria-pressed="false" aria-label="Show what the AI sees"></button>
+      </div>
+      <div class="acts" id="unprotect-row" hidden style="margin-top:12px"><button class="btn quiet" id="unprotect" type="button">Stop protecting this site</button></div>
+    </div>
+    <div id="tab-off" hidden>
+      <p class="note" id="tab-off-text"></p>
+      <div class="acts" style="margin-top:10px"><button class="btn" id="protect" type="button" hidden>Protect this site</button><button class="btn quiet" id="reload" type="button" hidden>Reload the page</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <details id="settings">
+      <summary>Gateway and token</summary>
+      <form id="form" autocomplete="off">
+        <label>Gateway address
+          <input id="gateway" type="text" inputmode="url" spellcheck="false" placeholder="http://127.0.0.1:8787">
+        </label>
+        <label>Token
+          <input id="token" type="password" spellcheck="false" placeholder="et_…">
+        </label>
+        <p class="note" id="managed" hidden>These are set by your IT team.</p>
+        <p class="note">In the ExtraTunnel app, open AI calls, then Browser extension, then Create token. The token is kept in this browser only and is not synced. A gateway that is not on this computer needs an https:// address.</p>
+        <div class="acts"><button class="btn" id="save" type="submit">Save and check</button><span class="note" id="save-result" role="status"></span></div>
+      </form>
+    </details>
+  </section>
+
+  <section class="card page-only" id="sites-card">
+    <h2>Sites ExtraTunnel covers</h2>
+    <ul class="sites" id="sites"></ul>
+    <p class="note" style="margin-top:10px">To add another chat site, open it and press the ExtraTunnel button in the toolbar, then “Protect this site”.</p>
+  </section>
+
+  <section class="card page-only">
+    <h2>What the colours mean</h2>
+    <div class="legend"><span class="tk raw">Real value</span> stays with you <span class="tk seal">⟦NAME_1⟧</span> what the AI sees <span class="tk ok">Checked</span> connected, signed</div>
+    <div class="row"><span>Light theme<small>For this page, the popup and the bar on AI sites</small></span><button class="sw sm" id="theme" type="button" aria-pressed="false" aria-label="Light theme"></button></div>
+  </section>
+
+  <footer>
+    <button id="open-app" type="button">Open the ExtraTunnel app</button>
+    <button id="open-settings" class="popup-only" type="button">All settings</button>
+    <span class="page-only" id="version"></span>
+  </footer>
+</main>
+<script src="../lib/shared.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

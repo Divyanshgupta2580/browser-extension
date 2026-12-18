@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "gatewayUrl": {
+      "title": "Gateway address",
+      "description": "Where the company's ExtraTunnel gateway runs, for example https://tunnel.example.com. Staff cannot change it.",
+      "type": "string"
+    },
+    "token": {
+      "title": "Gateway token",
+      "description": "A token starting with et_, created on the Connect page of the ExtraTunnel app. Staff cannot see or change it.",
+      "type": "string"
+    },
+    "lockOn": {
+      "title": "Lock the switch on",
+      "description": "When true, staff cannot switch ExtraTunnel off.",
+      "type": "boolean"
+    }
+  }
+}

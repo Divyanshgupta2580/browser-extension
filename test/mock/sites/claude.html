@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- SPDX-FileCopyrightText: 2026 ExtraTunnel (Someet Shende, Shivansh Dwivedi) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude (mock)</title>
+<link rel="stylesheet" href="__ROOT__/__mock/mock.css">
+<link rel="stylesheet" href="__ROOT__/__nm/prosemirror-view/style/prosemirror.css">
+<script type="importmap" nonce="__NONCE__">{"imports":{
+"prosemirror-state":"__ROOT__/__nm/prosemirror-state/dist/index.js","prosemirror-view":"__ROOT__/__nm/prosemirror-view/dist/index.js",
+"prosemirror-model":"__ROOT__/__nm/prosemirror-model/dist/index.js","prosemirror-transform":"__ROOT__/__nm/prosemirror-transform/dist/index.js",
+"prosemirror-keymap":"__ROOT__/__nm/prosemirror-keymap/dist/index.js","prosemirror-commands":"__ROOT__/__nm/prosemirror-commands/dist/index.js",
+"prosemirror-schema-basic":"__ROOT__/__nm/prosemirror-schema-basic/dist/index.js","orderedmap":"__ROOT__/__nm/orderedmap/dist/index.js",
+"w3c-keyname":"__ROOT__/__nm/w3c-keyname/index.js"}}</script>
+<script src="__ROOT__/__mock/common.js"></script>
+</head>
+<body class="light">
+<nav aria-label="Chats"><a href="__ROOT__/new">New chat</a></nav>
+<main>
+  <div id="thread"></div>
+  <fieldset class="composer">
+    <div contenteditable="true" class="ProseMirror" data-testid="chat-input" role="textbox" aria-label="Write your prompt to Claude"></div>
+    <button type="button" data-testid="input-menu-plus" aria-label="Add files, connectors, and more">+</button>
+    <span id="chips"></span><span class="grow"></span>
+    <button type="button" id="send" aria-label="Send message" disabled>↑</button>
+  </fieldset>
+</main>
+<script type="module" nonce="__NONCE__">
+import { createEditor } from '__ROOT__/__mock/pm.js';
+const el = Mock.el, thread = document.getElementById('thread'), sendButton = document.getElementById('send');
+const box = document.querySelector('[data-testid="chat-input"]');
+let busy = false;
+
+function submit() {
+  const text = editor.text();
+  if (!text.trim() || busy) return;
+  editor.clear();
+  chat.send(text);
+}
+// Tiptap joins paragraphs with a blank line.
+const editor = createEditor(box, { onEnter: submit, onChange: (t) => { sendButton.disabled = !t.trim(); }, separator: '\n\n' });
+sendButton.addEventListener('click', submit);
+
+const chat = Mock({
+  root: '__ROOT__', urlWhen: 'send', urlFor: (id) => '/chat/' + id,
+  idFromUrl: (path) => (path.match(/\/chat\/([\w-]+)/) || [])[1] || null,
+  user(text) {
+    const wrap = el('div', { class: 'user-turn' });
+    const msg = el('div', { 'data-testid': 'user-message' });
+    for (const line of text.split('\n')) msg.append(el('p', { class: 'whitespace-pre-wrap break-words' }, line));
+    wrap.append(msg);
+    thread.append(wrap);
+  },
+  assistant(raw) {
+    const outer = el('div', { 'data-is-streaming': 'true' });
+    const md = el('div', { class: 'standard-markdown' });
+    const font = el('div', { class: 'font-claude-response' });
+    font.append(md);
+    const copy = el('button', { type: 'button', 'data-testid': 'action-bar-copy', 'aria-label': 'Copy' }, 'Copy');
+    copy.addEventListener('click', () => navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([raw], { type: 'text/plain' }),
+      'text/html': new Blob(['<p>' + raw.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>'], { type: 'text/html' }) })]));
+    outer.append(font, copy);
+    thread.append(outer);
+    return { push: Mock.render.rebuild(md), done: () => outer.setAttribute('data-is-streaming', 'false') };
+  },
+  streaming(on) { busy = on; },
+});
+
+// Like the real site: a long paste does not go into the box, it becomes an attached file.
+function chip(name) {
+  document.getElementById('chips').append(el('span', { class: 'chip', 'data-testid': 'file-thumbnail' }, name));
+  chat.upload(name);
+}
+box.addEventListener('paste', (e) => {
+  const text = e.clipboardData && e.clipboardData.getData('text/plain');
+  if (text && text.length > 2000) { e.preventDefault(); e.stopImmediatePropagation(); chip('Pasted content (' + text.length + ' characters)'); }
+}, true);
+// Attaching: a file input that is never put in the page.
+document.querySelector('[data-testid="input-menu-plus"]').addEventListener('click', () => {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.addEventListener('change', () => { for (const f of input.files) chip(f.name); });
+  input.click();
+});
+window.mock = { editor, chat };
+</script>
+</body>
+</html>

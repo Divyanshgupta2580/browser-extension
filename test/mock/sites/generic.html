@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- SPDX-FileCopyrightText: 2026 ExtraTunnel (Someet Shende, Shivansh Dwivedi) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Some other chat site (mock)</title>
+<link rel="stylesheet" href="__ROOT__/__mock/mock.css">
+<script src="__ROOT__/__mock/common.js"></script>
+</head>
+<body class="light">
+<main>
+  <div id="thread"></div>
+  <div class="composer">
+    <textarea id="msg" rows="2" placeholder="Type a message"></textarea>
+    <span class="grow"></span>
+    <button type="button" id="go">Send</button>
+  </div>
+</main>
+<script nonce="__NONCE__">
+const el = Mock.el, thread = document.getElementById('thread'), area = document.getElementById('msg');
+function submit() {
+  const text = area.value;
+  if (!text.trim()) return;
+  area.value = '';
+  chat.send(text);
+}
+const chat = Mock({
+  root: '__ROOT__', urlWhen: 'send', urlFor: (id) => '/thread/' + id,
+  idFromUrl: (path) => (path.match(/\/thread\/([\w-]+)/) || [])[1] || null,
+  user(text) { thread.append(el('div', { class: 'msg user user-turn' }, text)); },
+  assistant() {
+    const box = el('div', { class: 'msg bot' });
+    thread.append(box);
+    return { push: (full) => { box.textContent = full; }, done() {} };
+  },
+  streaming() {},
+});
+area.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } });
+document.getElementById('go').addEventListener('click', submit);
+window.mock = { chat };
+</script>
+</body>
+</html>

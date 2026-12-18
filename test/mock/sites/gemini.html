@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- SPDX-FileCopyrightText: 2026 ExtraTunnel (Someet Shende, Shivansh Dwivedi) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gemini (mock)</title>
+<script nonce="__NONCE__">trustedTypes.createPolicy('default', { createHTML: (s) => s, createScript: (s) => s, createScriptURL: (s) => s });</script>
+<link rel="stylesheet" href="__ROOT__/__mock/mock.css">
+<link rel="stylesheet" href="__ROOT__/__nm/quill/dist/quill.core.css">
+<script src="__ROOT__/__nm/quill/dist/quill.js"></script>
+<script src="__ROOT__/__mock/common.js"></script>
+</head>
+<body class="light">
+<nav aria-label="Recent"><a href="__ROOT__/app">New chat</a></nav>
+<chat-app>
+<main>
+  <div class="conversation-container" id="thread"></div>
+  <input-area-v2>
+    <div class="text-input-field composer">
+      <rich-textarea class="text-input-field_textarea"></rich-textarea>
+      <label class="upload-card-button" aria-label="Open upload file menu">+ <input type="file" class="hidden"></label>
+      <button type="button" id="drive" aria-label="Add from Drive">Drive</button>
+      <span id="chips"></span><span class="grow"></span>
+      <div class="send-button-container"><button type="button" class="send-button" aria-label="Send message" aria-disabled="true">➤</button></div>
+    </div>
+  </input-area-v2>
+</main>
+</chat-app>
+<script nonce="__NONCE__">
+const el = Mock.el, thread = document.getElementById('thread');
+const sendButton = document.querySelector('.send-button');
+let busy = false;
+function submit() {
+  const text = quill.getText().replace(/\n$/, '');
+  if (!text.trim() || busy) return;
+  quill.setText('');
+  chat.send(text);
+}
+const quill = new Quill(document.querySelector('rich-textarea'), {
+  placeholder: 'Ask Gemini',
+  modules: { toolbar: false, keyboard: { bindings: { enter: { key: 'Enter', shiftKey: false, handler() { submit(); return false; } } } } },
+});
+quill.root.classList.add('textarea', 'new-input-ui');
+quill.root.setAttribute('role', 'textbox');
+quill.root.setAttribute('aria-label', 'Enter a prompt here');
+quill.on('text-change', () => sendButton.setAttribute('aria-disabled', String(!quill.getText().trim())));
+sendButton.addEventListener('click', () => { if (sendButton.getAttribute('aria-disabled') !== 'true') submit(); });
+
+const chat = Mock({
+  root: '__ROOT__', urlWhen: 'reply', urlFor: (id) => '/app/' + id,
+  idFromUrl: (path) => (path.match(/\/app\/([0-9a-f]{8,})/) || [])[1] || null,
+  user(text) {
+    const q = el('user-query', { class: 'user-turn' });
+    const box = el('div', { class: 'query-text' });
+    for (const line of text.split('\n')) box.append(el('p', { class: 'query-text-line' }, line));
+    q.append(box);
+    thread.append(q);
+  },
+  assistant(raw) {
+    const r = el('model-response');
+    const content = el('message-content', { class: 'model-response-text' });
+    const md = el('div', { class: 'markdown markdown-main-panel', 'aria-busy': 'true' });
+    content.append(md);
+    const copy = el('button', { type: 'button', 'data-test-id': 'copy-button', 'aria-label': 'Copy' }, 'Copy');
+    copy.addEventListener('click', () => navigator.clipboard.writeText(raw));
+    r.append(content, copy);
+    thread.append(r);
+    return { push: Mock.render.append(md), done: () => md.setAttribute('aria-busy', 'false') };
+  },
+  streaming(on) { busy = on; sendButton.classList.toggle('stop', on); },
+});
+
+function chip(tag, name) {
+  document.getElementById('chips').append(el(tag, { class: 'chip file-preview-chip' }, name));
+  chat.upload(name);
+}
+const input = document.querySelector('input[type="file"]');
+input.addEventListener('change', () => { for (const f of input.files) chip('uploader-file-preview', f.name); });
+// A file added without any file picker (from cloud storage): only the check at send time can catch it.
+document.getElementById('drive').addEventListener('click', () => chip('span', 'Quarterly report (Drive)'));
+window.mock = { quill, chat };
+</script>
+</body>
+</html>

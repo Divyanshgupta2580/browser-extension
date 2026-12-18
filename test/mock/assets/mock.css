@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* SPDX-FileCopyrightText: 2026 ExtraTunnel (Someet Shende, Shivansh Dwivedi) */
+/* Plain styling for the mock pages. Not part of the extension. */
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;display:flex;min-height:100vh}
+body.dark{background:#212121;color:#ececec}
+body.light{background:#fff;color:#1f1f1f}
+nav{width:180px;padding:14px;border-right:1px solid #8884;font-size:13px}
+nav a{display:block;color:inherit;margin-bottom:8px}
+main{flex:1;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:18px 18px 70px;min-width:0}
+#thread{flex:1;display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
+.user-turn{align-self:flex-end;max-width:80%;background:#8882;border-radius:16px;padding:9px 14px}
+.whitespace-pre-wrap,.query-text-line,.msg{white-space:pre-wrap;margin:0}
+.bot p,.markdown p{margin:0 0 .7em;white-space:pre-wrap}
+.composer{border:1px solid #8886;border-radius:20px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:0}
+.composer .ProseMirror,.composer .ql-editor,.composer textarea{flex:1 1 100%;min-height:44px;max-height:200px;overflow:auto;outline:none;border:0;background:none;color:inherit;font:inherit;padding:2px 4px;resize:none}
+.ProseMirror p,.ql-editor p{margin:0}
+rich-textarea{flex:1 1 100%;display:block}
+user-query,model-response,message-content,input-area-v2,uploader-file-preview{display:block}
+chat-app{display:flex;flex:1;min-width:0}
+.hidden{display:none}
+.grow{flex:1}
+button{font:inherit;border:1px solid #8886;background:none;color:inherit;border-radius:99px;padding:3px 11px;cursor:pointer}
+button:disabled,button[aria-disabled="true"]{opacity:.4}
+.chip{font-size:12px;border:1px solid #8886;border-radius:8px;padding:2px 8px}
+.edit textarea{width:100%;min-height:70px;font:inherit}
+.actions{display:flex;gap:6px;margin-top:4px;font-size:12px}

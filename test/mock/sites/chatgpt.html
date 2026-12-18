@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- SPDX-FileCopyrightText: 2026 ExtraTunnel (Someet Shende, Shivansh Dwivedi) -->
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>ChatGPT (mock)</title>
+<link rel="stylesheet" href="__ROOT__/__mock/mock.css">
+<link rel="stylesheet" href="__ROOT__/__nm/prosemirror-view/style/prosemirror.css">
+<script type="importmap" nonce="__NONCE__">{"imports":{
+"prosemirror-state":"__ROOT__/__nm/prosemirror-state/dist/index.js","prosemirror-view":"__ROOT__/__nm/prosemirror-view/dist/index.js",
+"prosemirror-model":"__ROOT__/__nm/prosemirror-model/dist/index.js","prosemirror-transform":"__ROOT__/__nm/prosemirror-transform/dist/index.js",
+"prosemirror-keymap":"__ROOT__/__nm/prosemirror-keymap/dist/index.js","prosemirror-commands":"__ROOT__/__nm/prosemirror-commands/dist/index.js",
+"prosemirror-schema-basic":"__ROOT__/__nm/prosemirror-schema-basic/dist/index.js","orderedmap":"__ROOT__/__nm/orderedmap/dist/index.js",
+"w3c-keyname":"__ROOT__/__nm/w3c-keyname/index.js"}}</script>
+<script src="__ROOT__/__mock/common.js"></script>
+</head>
+<body class="dark">
+<nav aria-label="Chat history"><a href="__ROOT__/">New chat</a><a href="__ROOT__/c/00000000-aaaa-bbbb-cccc-000000000000">Loan letter for ⟦NAME_1⟧</a></nav>
+<main>
+  <div id="thread"></div>
+  <form data-type="unified-composer" class="composer" id="composer">
+    <div id="prompt-textarea" class="ProseMirror" contenteditable="true" data-virtualkeyboard="true"></div>
+    <textarea name="prompt-textarea" class="hidden"></textarea>
+    <input type="file" id="upload-files" class="hidden" multiple>
+    <button type="button" data-testid="composer-plus-btn" aria-label="Add photos and files">+</button>
+    <span id="chips"></span><span class="grow"></span>
+    <span id="send-slot"></span>
+  </form>
+</main>
+<script type="module" nonce="__NONCE__">
+import { createEditor } from '__ROOT__/__mock/pm.js';
+const el = Mock.el, thread = document.getElementById('thread'), slot = document.getElementById('send-slot');
+const form = document.getElementById('composer');
+let turn = 0, busy = false;
+
+function drawButton() {
+  const want = busy ? 'stop' : editor.text().trim() ? 'send' : 'speech';
+  if (slot.dataset.kind === want) return;
+  slot.dataset.kind = want;
+  slot.replaceChildren(want === 'send'
+    ? el('button', { type: 'submit', id: 'composer-submit-button', 'data-testid': 'send-button', 'aria-label': 'Send prompt' }, '↑')
+    : want === 'stop'
+      ? el('button', { type: 'button', id: 'composer-submit-button', 'data-testid': 'stop-button', 'aria-label': 'Stop streaming' }, '■')
+      : el('button', { type: 'button', 'data-testid': 'composer-speech-button', 'aria-label': 'Start voice mode' }, '◍'));
+}
+const editor = createEditor(document.getElementById('prompt-textarea'), { onEnter: () => form.requestSubmit(), onChange: drawButton });
+
+const chat = Mock({
+  root: '__ROOT__', urlWhen: 'send', urlFor: (id) => '/c/' + id,
+  idFromUrl: (path) => (path.match(/\/c\/([\w-]+)/) || [])[1] || null,
+  user(text) {
+    const article = el('article', { 'data-testid': 'conversation-turn-' + (++turn), 'data-turn': 'user', class: 'user-turn' });
+    const msg = el('div', { 'data-message-author-role': 'user', 'data-message-id': crypto.randomUUID() });
+    msg.append(el('div', { class: 'whitespace-pre-wrap' }, text));
+    const edit = el('button', { type: 'button', 'aria-label': 'Edit message' }, 'Edit');
+    edit.addEventListener('click', () => {                                 // an edit box, like the real site's
+      const box = el('div', { class: 'edit' });
+      const area = el('textarea');
+      area.value = text;                                                   // the site keeps the text as it was sent
+      const cancel = el('button', { type: 'button' }, 'Cancel');
+      const save = el('button', { type: 'button', class: 'btn-primary' }, 'Send');
+      cancel.addEventListener('click', () => box.replaceWith(msg));
+      save.addEventListener('click', () => { article.remove(); chat.send(area.value, { edited: true }); });
+      box.append(area, el('div', { class: 'actions' }), cancel, save);
+      msg.replaceWith(box);
+      area.focus();
+    });
+    article.append(msg, edit);
+    thread.append(article);
+  },
+  assistant(raw) {
+    const article = el('article', { 'data-testid': 'conversation-turn-' + (++turn), 'data-turn': 'assistant' });
+    const md = el('div', { class: 'markdown prose result-streaming' });
+    const msg = el('div', { 'data-message-author-role': 'assistant', 'data-message-id': crypto.randomUUID() });
+    msg.append(md);
+    const copy = el('button', { type: 'button', 'data-testid': 'copy-turn-action-button', 'aria-label': 'Copy' }, 'Copy');
+    copy.addEventListener('click', () => navigator.clipboard.writeText(raw));   // the raw reply, as the real button does
+    article.append(msg, copy);
+    thread.append(article);
+    const push = Mock.render.react(md);
+    return { push, done: () => md.classList.remove('result-streaming') };
+  },
+  streaming(on) { busy = on; drawButton(); },
+});
+drawButton();
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = editor.text();
+  if (!text.trim() || busy) return;
+  editor.clear();
+  chat.send(text);
+});
+
+// Attaching: a hidden file input, clicked from code. The file is uploaded the moment it is chosen.
+const input = document.getElementById('upload-files');
+document.querySelector('[data-testid="composer-plus-btn"]').addEventListener('click', () => input.click());
+function attach(file) {
+  const chip = el('span', { class: 'chip', 'data-testid': 'attachment-chip' }, file.name + ' ');
+  chip.append(el('button', { type: 'button', 'aria-label': 'Remove file 1: ' + file.name }, '×'));
+  document.getElementById('chips').append(chip);
+  chat.upload(file.name);
+}
+input.addEventListener('change', () => { for (const f of input.files) attach(f); });
+form.addEventListener('dragover', (e) => e.preventDefault());
+form.addEventListener('drop', (e) => { e.preventDefault(); for (const f of e.dataTransfer.files) attach(f); });
+window.mock = { editor, chat };
+</script>
+</body>
+</html>
