@@ -10,7 +10,7 @@ Node 22 or later.
 | --- | --- |
 | Install the dev tools (Playwright, the editor libraries for the mock sites) | `npm ci` |
 | Unit tests | `npm test` (the same as `npm run test:unit`) |
-| Browser tests | `npm run test:e2e` (needs a gateway: `../desktop/app` with its `.venv` (installed with the `detector` extra and `tokenizers<1`, models fetched with `python -m extratunnel.engine.detect.pull`), or `ET_APP_DIR` and `ET_PYTHON`; and `npx playwright install chromium`) |
+| Browser tests | `npm run test:e2e` (needs a gateway: `../desktop/app` with its `.venv` (installed with the `detector` extra, models fetched with `python -m extratunnel.engine.detect.pull`), or `ET_APP_DIR` and `ET_PYTHON`; and `npx playwright install chromium`) |
 | Unit and browser tests | `npm run test:all` |
 | Packaged builds | `npm run build` (writes `dist/chromium` and `dist/firefox`) |
 | The mock sites alone | `npm run mock` (http://127.0.0.1:8830/) |

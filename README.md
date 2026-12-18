@@ -94,7 +94,7 @@ The browser tests drive a real Chromium with the extension against local copies 
 ```sh
 git clone https://github.com/extratunnel/desktop.git ../desktop
 (cd ../desktop/app && uv venv --python 3.12 .venv \
-  && uv pip install --python .venv/bin/python -e '.[detector]' 'tokenizers<1' \
+  && uv pip install --python .venv/bin/python -e '.[detector]' \
   && .venv/bin/python -m extratunnel.engine.detect.pull)   # name models, about 140 MB
 npx playwright install chromium
 npm run test:e2e         # about five minutes; ET_APP_DIR and ET_PYTHON point elsewhere

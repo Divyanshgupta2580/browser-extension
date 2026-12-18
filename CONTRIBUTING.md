@@ -22,7 +22,7 @@ The browser tests start a real gateway, so they need [extratunnel/desktop](https
 
 ```sh
 git clone https://github.com/extratunnel/desktop.git ../desktop
-(cd ../desktop/app && uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[detector]' 'tokenizers<1' && .venv/bin/python -m extratunnel.engine.detect.pull)   # name models, about 140 MB
+(cd ../desktop/app && uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[detector]' && .venv/bin/python -m extratunnel.engine.detect.pull)   # name models, about 140 MB
 npx playwright install chromium
 npm run test:e2e       # about five minutes; HEADED=1 to watch
 ```
