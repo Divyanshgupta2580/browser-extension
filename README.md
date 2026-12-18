@@ -1,9 +1,21 @@
 <!-- readme:hero -->
 <div align="center">
 
-# ExtraTunnel browser extension
+<!-- art:start -->
+<p align="center">
+<a href="https://extratunnel.ai/?utm_source=github&utm_medium=readme&utm_campaign=browser-extension"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/hero.svg"><img alt="ExtraTunnel browser extension: Ask the AI. Keep the details. Messages to ChatGPT, Claude and Gemini are sealed before they are sent. The reply comes back with the real values." src=".github/readme/light/hero.svg" width="100%"></picture></a>
+</p>
+<!-- art:end -->
 
 **Use ChatGPT, Claude and Gemini at work without handing them your private details: the extension seals names, numbers and secrets through your own ExtraTunnel gateway before a message is sent, and puts the real values back in the reply.**
+
+<!-- art:start -->
+<p align="center">
+<a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/btn-install.svg"><img alt="Load it in Chrome" src=".github/readme/light/btn-install.svg" height="44"></picture></a>
+<a href="https://extratunnel.ai/download?utm_source=github&utm_medium=readme&utm_campaign=browser-extension"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/btn-apps.svg"><img alt="Get the apps" src=".github/readme/light/btn-apps.svg" height="44"></picture></a>
+<a href="https://extratunnel.ai/contact-sales?utm_source=github&utm_medium=readme&utm_campaign=browser-extension"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/btn-companies.svg"><img alt="For companies" src=".github/readme/light/btn-companies.svg" height="44"></picture></a>
+</p>
+<!-- art:end -->
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-0c0c0d.svg)](LICENSE)
 [![CI](https://github.com/extratunnel/browser-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/extratunnel/browser-extension/actions/workflows/ci.yml)
@@ -12,14 +24,17 @@
 
 [Download](https://extratunnel.ai/download?utm_source=github&utm_medium=readme&utm_campaign=browser-extension) · [Build from source](#build-from-source) · [How it works](#how-it-works) · [What leaves your device](#what-leaves-your-device) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-<br>
-
 <img src="docs/images/seal-details.png" width="820" alt="A chat after sending a made-up payment reminder: the reply shows the real name, amount and email, and the panel lists each value and the placeholder the AI saw instead">
 
 </div>
 
 <!-- readme:h:what-it-does -->
-## What it does
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-what-it-does.svg"><img alt="What it does: Seal before you send. Real values in the reply." src=".github/readme/light/h-what-it-does.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/features.svg"><img alt="What it does: ChatGPT, Claude, Gemini: Messages are sealed before they are sent to the AI.; Real values back: Replies are shown with the real names, emails and numbers put back.; Company rollout: Managed policy for Chrome and Edge, so IT can deploy it." src=".github/readme/light/features.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="what-it-does"></a><!-- art:heading ## What it does -->
 
 | | |
 | --- | --- |
@@ -39,7 +54,10 @@ The screenshots come from the browser tests: a local copy of a chat site, a real
 It covers chatgpt.com, chat.openai.com, claude.ai and gemini.google.com in Chrome, Edge, Brave, Arc and other Chromium browsers (version 120 or later). The extension decides nothing about what is private: detection, the mapping from placeholders to real values and the signed receipts live in the gateway, on your computer or your company's server.
 
 <!-- readme:h:install -->
-## Install
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-install.svg"><img alt="Install: Load it in your browser." src=".github/readme/light/h-install.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="install"></a><!-- art:heading ## Install -->
 
 1. Install the ExtraTunnel app for [Mac or Windows](https://extratunnel.ai/download?utm_source=github&utm_medium=readme&utm_campaign=browser-extension), which includes the gateway and this extension. Or run the gateway from source ([extratunnel/desktop](https://github.com/extratunnel/desktop)).
 2. Open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, choose **Load unpacked** and pick the extension folder: the app's menu item **Show browser add-on folder** shows it, or use a clone of this repository.
@@ -48,9 +66,18 @@ It covers chatgpt.com, chat.openai.com, claude.ai and gemini.google.com in Chrom
 A listing in the Chrome Web Store is on the roadmap.
 
 <!-- readme:cta -->
+<!-- art:start -->
+<p>
+<a href="https://extratunnel.ai/contact-sales?utm_source=github&utm_medium=readme&utm_campaign=browser-extension"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/btn-talk.svg"><img alt="Talk to us" src=".github/readme/light/btn-talk.svg" height="44"></picture></a>
+<a href="https://extratunnel.ai/get-demo?utm_source=github&utm_medium=readme&utm_campaign=browser-extension"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/btn-backtest.svg"><img alt="Back-test your files" src=".github/readme/light/btn-backtest.svg" height="44"></picture></a>
+</p>
+<!-- art:end -->
 
 <!-- readme:h:build-from-source -->
-## Build from source
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-build-from-source.svg"><img alt="Build from source: Read it, build it, run it." src=".github/readme/light/h-build-from-source.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="build-from-source"></a><!-- art:heading ## Build from source -->
 
 There is no build step for development: the folder is the extension. You need **Node 22 or later** for the tests and the packaged builds.
 
@@ -76,7 +103,10 @@ npm run test:e2e         # about five minutes; ET_APP_DIR and ET_PYTHON point el
 The full guide, including the manual test on the live sites: [docs/guide.md](docs/guide.md).
 
 <!-- readme:h:how-it-works -->
-## How it works
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-how-it-works.svg"><img alt="How it works: The AI gets stand-ins. You get the real values." src=".github/readme/light/h-how-it-works.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="how-it-works"></a><!-- art:heading ## How it works -->
 
 ```
    chat site (ChatGPT, Claude, Gemini)                 your ExtraTunnel gateway
@@ -97,7 +127,10 @@ The full guide, including the manual test on the live sites: [docs/guide.md](doc
 More in [docs/architecture.md](docs/architecture.md).
 
 <!-- readme:h:what-leaves-your-device -->
-## What leaves your device
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-what-leaves-your-device.svg"><img alt="What leaves your device: Short, specific, and written down." src=".github/readme/light/h-what-leaves-your-device.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="what-leaves-your-device"></a><!-- art:heading ## What leaves your device -->
 
 The extension talks to one place: the gateway you configure. Everything else is the chat site doing what it always does, with sealed text.
 
@@ -110,7 +143,10 @@ The extension talks to one place: the gateway you configure. Everything else is 
 No analytics, no remote code, no fonts or scripts loaded from the network. The browser stores only the gateway address, the token, the switch state, the theme, sites you added and chat ids, in `chrome.storage.local`, which isn't synced. More: [docs/privacy.md](docs/privacy.md) and the [privacy policy](https://extratunnel.ai/legal/privacy?utm_source=github&utm_medium=readme&utm_campaign=browser-extension).
 
 <!-- readme:h:status-and-roadmap -->
-## Status and roadmap
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-status-and-roadmap.svg"><img alt="Status and roadmap: What works today, and what is next." src=".github/readme/light/h-status-and-roadmap.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="status-and-roadmap"></a><!-- art:heading ## Status and roadmap -->
 
 **Preview (0.9.x).**
 
@@ -122,7 +158,10 @@ No analytics, no remote code, no fonts or scripts loaded from the network. The b
 See [CHANGELOG.md](CHANGELOG.md).
 
 <!-- readme:h:what-are-we-selling -->
-## What are we selling?
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-what-are-we-selling.svg"><img alt="What are we selling?: Free apps. Paid help for companies." src=".github/readme/light/h-what-are-we-selling.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="what-are-we-selling"></a><!-- art:heading ## What are we selling? -->
 
 ExtraTunnel is **open core**, and we'd rather say so plainly:
 
@@ -132,7 +171,10 @@ ExtraTunnel is **open core**, and we'd rather say so plainly:
 There are no ads, and we don't sell data.
 
 <!-- readme:h:extratunnel-repositories -->
-## ExtraTunnel repositories
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-extratunnel-repositories.svg"><img alt="ExtraTunnel repositories: Five repos, one idea." src=".github/readme/light/h-extratunnel-repositories.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="extratunnel-repositories"></a><!-- art:heading ## ExtraTunnel repositories -->
 
 | Repository | What it is |
 | --- | --- |
@@ -143,17 +185,26 @@ There are no ads, and we don't sell data.
 | [bench](https://github.com/extratunnel/bench) | The detection benchmark and its held-out data |
 
 <!-- readme:h:contributing -->
-## Contributing
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-contributing.svg"><img alt="Contributing: Help us catch more." src=".github/readme/light/h-contributing.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="contributing"></a><!-- art:heading ## Contributing -->
 
 Site adapters break when the sites change their markup, so selector fixes are the most useful contribution of all. Start with [CONTRIBUTING.md](CONTRIBUTING.md); AI coding agents read [AGENTS.md](AGENTS.md). Before your first pull request is merged you sign the [Contributor Licence Agreement](CLA.md) by replying to the CLA bot: you keep your copyright, and ExtraTunnel may offer your contribution under the AGPL-3.0 and under its commercial licence. Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 <!-- readme:h:security -->
-## Security
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-security.svg"><img alt="Security: Found a hole? Tell us privately." src=".github/readme/light/h-security.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="security"></a><!-- art:heading ## Security -->
 
 Found a vulnerability? Please don't open a public issue. Report it privately through [GitHub](https://github.com/extratunnel/browser-extension/security/advisories/new) or email **someet@extratunnel.ai**. We confirm within 3 working days. See [SECURITY.md](SECURITY.md).
 
 <!-- readme:h:license -->
-## License
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-license.svg"><img alt="License: AGPL-3.0, or a commercial licence." src=".github/readme/light/h-license.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="license"></a><!-- art:heading ## License -->
 
 - **Code:** [GNU Affero General Public License v3.0 only](LICENSE).
 - **Commercial licence:** for closed products and enterprise terms, see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) or email someet@extratunnel.ai.
@@ -161,8 +212,14 @@ Found a vulnerability? Please don't open a public issue. Report it privately thr
 - **Third-party material** (the Inter font) keeps its own licence: see [NOTICE](NOTICE).
 
 <!-- readme:h:trademarks-and-forks -->
-## Trademarks and forks
+<!-- art:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-trademarks-and-forks.svg"><img alt="Trademarks and forks: Fork the code, not the name." src=".github/readme/light/h-trademarks-and-forks.svg" width="100%"></picture>
+<!-- art:end -->
+<a id="trademarks-and-forks"></a><!-- art:heading ## Trademarks and forks -->
 
 Forks are welcome. "ExtraTunnel", the logo and the icons are trademarks and aren't covered by the licences above, so **a fork you publish needs its own name, icons and, in Firefox, its own add-on id**. [CONTRIBUTING.md](CONTRIBUTING.md#forks-and-rebranding) lists the places to change, and [TRADEMARKS.md](TRADEMARKS.md) has the full policy. "Based on ExtraTunnel" is fine.
 
 <!-- readme:footer -->
+<!-- art:start -->
+<a href="https://extratunnel.ai/?utm_source=github&utm_medium=readme&utm_campaign=browser-extension"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/footer.svg"><img alt="ExtraTunnel. Ask the AI. Keep the details. extratunnel.ai" src=".github/readme/light/footer.svg" width="100%"></picture></a>
+<!-- art:end -->
