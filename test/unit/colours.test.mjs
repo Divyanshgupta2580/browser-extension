@@ -15,7 +15,7 @@ const allowed = new Set([tokens.accent, ...Object.values(tokens.dark), ...Object
 
 function files(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (['node_modules', 'test', '.tmp', 'dist', 'fonts', 'icons', '.git'].includes(name)) continue;
+    if (['node_modules', 'test', '.tmp', 'dist', 'fonts', 'icons', '.git', '.github'].includes(name)) continue;
     const path = join(dir, name);
     if (statSync(path).isDirectory()) files(path, out);
     else if (/\.(js|mjs|css|html|json|svg)$/.test(name)) out.push(path);
