@@ -22,7 +22,7 @@
 [![Latest release](https://img.shields.io/github/v/release/extratunnel/browser-extension?include_prereleases&label=release&color=ff5a1f)](https://github.com/extratunnel/browser-extension/releases)
 [![Manifest V3](https://img.shields.io/badge/Chromium-Manifest%20V3-0c0c0d.svg)](#install)
 
-[Download](https://extratunnel.ai/download?utm_source=github&utm_medium=readme&utm_campaign=browser-extension) · [Build from source](#build-from-source) · [How it works](#how-it-works) · [What leaves your device](#what-leaves-your-device) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Español](README.es.md) · [Download](https://extratunnel.ai/download?utm_source=github&utm_medium=readme&utm_campaign=browser-extension) · [Build from source](#build-from-source) · [How it works](#how-it-works) · [What leaves your device](#what-leaves-your-device) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 <img src="docs/images/seal-details.png" width="820" alt="A chat after sending a made-up payment reminder: the reply shows the real name, amount and email, and the panel lists each value and the placeholder the AI saw instead">
 
